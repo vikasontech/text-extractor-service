@@ -21,10 +21,13 @@ class UploadFileServiceImpl(
     override fun extractTexts(multipartFile: MultipartFile) {
         val uploadedFileEntity = UploadedFileEntity(multipartFile)
         log.info(uploadedFileEntity.toString())
-        val tikkaMono = Mono.fromCallable { tikkaTextExtractorService.extractor(uploadedFileEntity) }
-        val tabulaMono = Mono.fromCallable { tabulaTextExtractorService.extractor(uploadedFileEntity) }
+        val tikkaMono = Mono.fromCallable { tikkaTextExtractorService.extractor(uploadedFileEntity.getTempFile()) }
+        val tabulaMono = Mono.fromCallable { tabulaTextExtractorService.extractor(uploadedFileEntity.getTempFile()) }
         Mono.zip(tikkaMono, tabulaMono)
             .subscribeOn(Schedulers.boundedElastic())
-            .subscribe({log.info("Task completed")})
+            .subscribe({
+                uploadedFileEntity.deleteTempFile()
+                log.info("Task completed") })
+
     }
 }

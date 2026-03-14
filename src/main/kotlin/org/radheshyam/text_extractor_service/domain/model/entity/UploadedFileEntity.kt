@@ -1,19 +1,49 @@
 package org.radheshyam.text_extractor_service.domain.model.entity
 
+import org.radheshyam.text_extractor_service.domain.model.value_object.FileIdVO
+import org.slf4j.LoggerFactory
 import org.springframework.web.multipart.MultipartFile
+import java.io.File
+import java.nio.file.Files
+import java.util.function.Function
 
 class UploadedFileEntity {
-    //    private lateinit var  multipartFile: File
-//    private val fileId: FileIdVO
-//    private var tempFile: File? = null
+    private val fileId: FileIdVO
+    private var tempFile: File? = null
     private val multipartFile: MultipartFile
+    private val log= LoggerFactory.getLogger(this::class.java)
 
     constructor(multipartFile: MultipartFile) {
         this.multipartFile = multipartFile
+        fileId = FileIdVO.generateId()
         // validate the multipartFile
         validateFIle()
     }
 
+    private val fileNameProvider = Function { it: String -> "uploaded-$it" }
+    fun tempFileTransfer() {
+        log.info("tempFileTransfer called")
+        val createTempDirectory =
+            Files.createTempDirectory("temp")
+        this.tempFile = Files.createTempFile(createTempDirectory,fileNameProvider.apply(fileId.getId()), ".pdf")
+            .toFile()?: throw IllegalStateException("Cannot create temp file")
+        multipartFile.transferTo(this.tempFile!!)
+        println("Successfully transfer temp file")
+    }
+
+    fun getTempFile(): File {
+        if (tempFile == null) {
+            tempFileTransfer()
+        }
+        return tempFile!!
+    }
+
+    fun deleteTempFile(){
+        log.info("deleteTempFile called")
+        log.debug("delete temp file: ${tempFile?.absolutePath}")
+        if(!Files.deleteIfExists(tempFile!!.toPath()))
+            throw IllegalStateException("Cannot delete temp file: $tempFile")
+    }
     private fun validateFIle() {
         // 1. Check if empty
         if (multipartFile.isEmpty) {

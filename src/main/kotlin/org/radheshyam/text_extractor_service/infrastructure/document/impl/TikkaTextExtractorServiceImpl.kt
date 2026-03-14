@@ -4,11 +4,17 @@ import org.radheshyam.text_extractor_service.domain.model.entity.UploadedFileEnt
 import org.radheshyam.text_extractor_service.infrastructure.document.TikkaTextExtractorService
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Component
+import java.io.File
 
 @Component
 class TikkaTextExtractorServiceImpl : TikkaTextExtractorService {
     companion object {
         private val log = LoggerFactory.getLogger(TikkaTextExtractorServiceImpl::class.java)
+    }
+
+    override fun extractor(file: File): String {
+        println(1)
+        return ""
     }
     override fun extractor(uploadedFileEntity: UploadedFileEntity): String {
         log.info(uploadedFileEntity.toString())

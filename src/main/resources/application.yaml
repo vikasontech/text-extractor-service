@@ -8,3 +8,8 @@ spring:
   
   # Customizing the OpenAPI JSON path (Default is /v3/api-docs)
   springdoc.api-docs.path: /api-docs
+
+logging:
+  level:
+    org:
+      radheshyam: TRACE
