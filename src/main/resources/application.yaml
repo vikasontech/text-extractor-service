@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: text-extractor-service
+
+
+# Customizing the Swagger UI path (Default is /swagger-ui/index.html)
+  springdoc.swagger-ui.path: /swagger-ui.html
+  
+  # Customizing the OpenAPI JSON path (Default is /v3/api-docs)
+  springdoc.api-docs.path: /api-docs
