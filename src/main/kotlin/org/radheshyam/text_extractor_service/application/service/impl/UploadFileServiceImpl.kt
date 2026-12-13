@@ -25,9 +25,10 @@ class UploadFileServiceImpl(
         val tabulaMono = Mono.fromCallable { tabulaTextExtractorService.extractor(uploadedFileEntity.getTempFile()) }
         Mono.zip(tikkaMono, tabulaMono)
             .subscribeOn(Schedulers.boundedElastic())
-            .subscribe({
-                uploadedFileEntity.deleteTempFile()
-                log.info("Task completed") })
 
+            .subscribe({
+                println(it)
+//                uploadedFileEntity.deleteTempFile()
+                log.info("Task completed") })
     }
 }

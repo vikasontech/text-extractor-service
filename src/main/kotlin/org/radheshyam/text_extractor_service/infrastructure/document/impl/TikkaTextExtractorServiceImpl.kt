@@ -1,10 +1,12 @@
 package org.radheshyam.text_extractor_service.infrastructure.document.impl
 
+import org.apache.tika.Tika
 import org.radheshyam.text_extractor_service.domain.model.entity.UploadedFileEntity
 import org.radheshyam.text_extractor_service.infrastructure.document.TikkaTextExtractorService
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Component
 import java.io.File
+
 
 @Component
 class TikkaTextExtractorServiceImpl : TikkaTextExtractorService {
@@ -13,9 +15,10 @@ class TikkaTextExtractorServiceImpl : TikkaTextExtractorService {
     }
 
     override fun extractor(file: File): String {
-        println(1)
-        return ""
+        val tika = Tika()
+        return tika.parseToString(file)
     }
+
     override fun extractor(uploadedFileEntity: UploadedFileEntity): String {
         log.info(uploadedFileEntity.toString())
         try {
