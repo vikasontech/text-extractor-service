@@ -9,5 +9,3 @@ class TextExtractorServiceApplication
 fun main(args: Array<String>) {
 	runApplication<TextExtractorServiceApplication>(*args)
 }
-
-
