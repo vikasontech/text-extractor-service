@@ -1,9 +1,24 @@
 spring:
   application:
     name: text-extractor-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/vectordb
+    username: postgres
+    password: change-me
+  ai:
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 768        # nomic-embed-text
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+    ollama:
+      embedding:
+        options:
+          model: nomic-embed-text
+          truncate: true # todo: make it false later
 
-
-# Customizing the Swagger UI path (Default is /swagger-ui/index.html)
+  # Customizing the Swagger UI path (Default is /swagger-ui/index.html)
   springdoc.swagger-ui.path: /swagger-ui.html
   
   # Customizing the OpenAPI JSON path (Default is /v3/api-docs)
@@ -13,3 +28,4 @@ logging:
   level:
     org:
       radheshyam: TRACE
+
