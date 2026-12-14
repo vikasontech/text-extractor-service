@@ -26,7 +26,7 @@ class UploadMdFileController(
         consumes = [MediaType.MULTIPART_FORM_DATA_VALUE] // Crucial for Swagger file picker
     )
 
-    fun uploadPdf(
+    fun uploadMdFile(
         @Parameter(
             description = "The PDF file to upload",
             required = true,
@@ -34,7 +34,7 @@ class UploadMdFileController(
         ) @RequestPart("file") file: MultipartFile
     ): ResponseEntity<String> {
 
-         uploadFileService.extractTexts(file)
+         uploadFileService.extractTextsFromMdFile(file)
 
         return ResponseEntity.ok("Successfully uploaded");
     }

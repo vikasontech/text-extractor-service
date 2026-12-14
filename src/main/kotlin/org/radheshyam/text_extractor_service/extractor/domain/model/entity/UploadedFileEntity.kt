@@ -12,13 +12,15 @@ class UploadedFileEntity {
     private val fileId: FileIdVO
     private var tempFile: File? = null
     private val multipartFile: MultipartFile
+    private val mediaType: MediaType
     private val log= LoggerFactory.getLogger(this::class.java)
 
-    constructor(multipartFile: MultipartFile) {
+    constructor(multipartFile: MultipartFile, mediaType: MediaType) {
         this.multipartFile = multipartFile
         fileId = FileIdVO.generateId()
+        this.mediaType = mediaType
         // validate the multipartFile
-        validateFile(MediaType.APPLICATION_PDF)
+        validateFile()
     }
 
     private val fileNameProvider = Function { it: String -> "uploaded-$it" }
@@ -46,7 +48,7 @@ class UploadedFileEntity {
             throw IllegalStateException("Cannot delete temp file: $tempFile")
     }
 
-    private fun validateFile(mediaType: MediaType?= MediaType.APPLICATION_PDF) {
+    private fun validateFile() {
         // 1. Check if empty
         if (multipartFile.isEmpty) {
             throw IllegalArgumentException("File is empty.")
@@ -57,7 +59,7 @@ class UploadedFileEntity {
         val contentType = multipartFile.contentType
 
         if (contentType != mediaType.toString()) {
-            throw IllegalArgumentException("Only ${mediaType?.type?:mediaType.toString()} files are supported. Received: $contentType")
+            throw IllegalArgumentException("Only ${mediaType.type} files are supported. Received: $contentType")
         }
 
         // 3. Validate Extension

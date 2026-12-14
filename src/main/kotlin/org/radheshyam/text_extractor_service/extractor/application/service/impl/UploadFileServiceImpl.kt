@@ -7,10 +7,12 @@ import org.radheshyam.text_extractor_service.infrastructure.document.TikkaTextEx
 import org.radheshyam.text_extractor_service.vectordb.DocumentStoreService
 import org.slf4j.LoggerFactory
 import org.springframework.ai.transformer.splitter.TokenTextSplitter
+import org.springframework.http.MediaType
 import org.springframework.stereotype.Service
 import org.springframework.web.multipart.MultipartFile
 import reactor.core.publisher.Mono
 import reactor.core.scheduler.Schedulers
+import java.io.File
 
 @Service
 class UploadFileServiceImpl(
@@ -24,8 +26,8 @@ class UploadFileServiceImpl(
         private val splitter = TokenTextSplitter.builder().build()   // default chunk size; tune as needed
     }
 
-    override fun extractTexts(multipartFile: MultipartFile) {
-        val uploadedFileEntity = UploadedFileEntity(multipartFile)
+    override fun extractTextsFromPdf(multipartFile: MultipartFile) {
+        val uploadedFileEntity = UploadedFileEntity(multipartFile, MediaType.APPLICATION_PDF)
         log.info(uploadedFileEntity.toString())
         val tikkaMono = Mono.fromCallable { tikkaTextExtractorService.extractor(uploadedFileEntity.getTempFile()) }
         val tabulaMono = Mono.fromCallable { tabulaTextExtractorService.extractor(uploadedFileEntity.getTempFile()) }
@@ -36,8 +38,25 @@ class UploadFileServiceImpl(
                 documentStoreService.ingest(t1, multipartFile.originalFilename!!)
             }
             .subscribe({
+                uploadedFileEntity.deleteTempFile()
                 log.info("Task completed")
             })
-        uploadedFileEntity.deleteTempFile()
+    }
+
+    override fun extractTextsFromMdFile(file: MultipartFile) {
+        val uploadedFileEntity = UploadedFileEntity(file, MediaType.TEXT_MARKDOWN)
+        log.info(uploadedFileEntity.toString())
+        val tempFile: File = uploadedFileEntity.getTempFile()
+        val content = tempFile.readText(Charsets.UTF_8)
+        Mono.just(tempFile)
+            .subscribeOn(Schedulers.boundedElastic())
+            .map { it.readText(Charsets.UTF_8) }
+            .map {
+                documentStoreService.ingest(it, file.originalFilename!!)
+            }
+            .subscribe({
+                uploadedFileEntity.deleteTempFile()
+                log.info("Task completed")
+            })
     }
 }

@@ -35,7 +35,7 @@ class UploadFileController(
         ) @RequestPart("file") file: MultipartFile
     ): ResponseEntity<String> {
 
-         uploadFileService.extractTexts(file)
+         uploadFileService.extractTextsFromPdf(file)
 
         return ResponseEntity.ok("Successfully uploaded");
     }
