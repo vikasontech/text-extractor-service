@@ -22,10 +22,6 @@ class UploadFileServiceImpl(
 ) : UploadFileService {
     private val log = LoggerFactory.getLogger(TikkaTextExtractorService::class.java)
 
-    companion object {
-        private val splitter = TokenTextSplitter.builder().build()   // default chunk size; tune as needed
-    }
-
     override fun extractTextsFromPdf(multipartFile: MultipartFile) {
         val uploadedFileEntity = UploadedFileEntity(multipartFile, MediaType.APPLICATION_PDF)
         log.info("Uploading PDF file: {}", uploadedFileEntity.toString())
