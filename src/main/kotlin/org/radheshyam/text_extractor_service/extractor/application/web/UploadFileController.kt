@@ -31,7 +31,7 @@ class UploadFileController(
         @Parameter(
             description = "The PDF file to upload",
             required = true,
-            content = [Content(mediaType = MediaType.MULTIPART_FORM_DATA_VALUE)]
+            content = [Content(mediaType = MediaType.APPLICATION_PDF_VALUE)]
         ) @RequestPart("file") file: MultipartFile
     ): ResponseEntity<String> {
 

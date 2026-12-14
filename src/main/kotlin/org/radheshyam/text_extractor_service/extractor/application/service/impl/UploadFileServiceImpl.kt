@@ -4,7 +4,7 @@ import org.radheshyam.text_extractor_service.extractor.application.service.Uploa
 import org.radheshyam.text_extractor_service.extractor.domain.model.entity.UploadedFileEntity
 import org.radheshyam.text_extractor_service.infrastructure.document.TabulaTextExtractorService
 import org.radheshyam.text_extractor_service.infrastructure.document.TikkaTextExtractorService
-import org.radheshyam.text_extractor_service.vectordb.VectorStoreService
+import org.radheshyam.text_extractor_service.vectordb.DocumentStoreService
 import org.slf4j.LoggerFactory
 import org.springframework.ai.transformer.splitter.TokenTextSplitter
 import org.springframework.stereotype.Service
@@ -16,7 +16,7 @@ import reactor.core.scheduler.Schedulers
 class UploadFileServiceImpl(
     private val tikkaTextExtractorService: TikkaTextExtractorService,
     private val tabulaTextExtractorService: TabulaTextExtractorService,
-    private val vectorStoreService: VectorStoreService
+    private val documentStoreService: DocumentStoreService
 ) : UploadFileService {
     private val log = LoggerFactory.getLogger(TikkaTextExtractorService::class.java)
 
@@ -33,13 +33,11 @@ class UploadFileServiceImpl(
             .subscribeOn(Schedulers.boundedElastic())
             .map {
                 val t1 = it.t1
-                vectorStoreService.ingest(t1, multipartFile.originalFilename!!)
-//                it
+                documentStoreService.ingest(t1, multipartFile.originalFilename!!)
             }
             .subscribe({
-//                println(it)
-//                uploadedFileEntity.deleteTempFile()
                 log.info("Task completed")
             })
+        uploadedFileEntity.deleteTempFile()
     }
 }

@@ -8,9 +8,9 @@ import org.springframework.stereotype.Component
 import java.util.stream.IntStream
 
 @Component
-class VectorStoreServiceImpl(
+class DocumentStoreServiceImpl(
     private val vectorStore: VectorStore,
-) : VectorStoreService {
+) : DocumentStoreService {
 
     override fun ingest(t1: String, originalFilename: String) {
         // 1. Split the full text into chunks
