@@ -28,7 +28,7 @@ class UploadFileServiceImpl(
 
     override fun extractTextsFromPdf(multipartFile: MultipartFile) {
         val uploadedFileEntity = UploadedFileEntity(multipartFile, MediaType.APPLICATION_PDF)
-        log.info(uploadedFileEntity.toString())
+        log.info("Uploading PDF file: {}", uploadedFileEntity.toString())
         val tikkaMono = Mono.fromCallable { tikkaTextExtractorService.extractor(uploadedFileEntity.getTempFile()) }
         val tabulaMono = Mono.fromCallable { tabulaTextExtractorService.extractor(uploadedFileEntity.getTempFile()) }
         Mono.zip(tikkaMono, tabulaMono)
@@ -38,25 +38,25 @@ class UploadFileServiceImpl(
                 documentStoreService.ingest(t1, multipartFile.originalFilename!!)
             }
             .subscribe({
-                uploadedFileEntity.deleteTempFile()
-                log.info("Task completed")
+                taskCompleted(uploadedFileEntity)
             })
     }
 
     override fun extractTextsFromMdFile(file: MultipartFile) {
         val uploadedFileEntity = UploadedFileEntity(file, MediaType.TEXT_MARKDOWN)
-        log.info(uploadedFileEntity.toString())
+        log.info("Uploading MD file: {}", uploadedFileEntity.toString())
         val tempFile: File = uploadedFileEntity.getTempFile()
-        val content = tempFile.readText(Charsets.UTF_8)
         Mono.just(tempFile)
             .subscribeOn(Schedulers.boundedElastic())
             .map { it.readText(Charsets.UTF_8) }
-            .map {
-                documentStoreService.ingest(it, file.originalFilename!!)
-            }
+            .map { documentStoreService.ingest(it, file.originalFilename!!) }
             .subscribe({
-                uploadedFileEntity.deleteTempFile()
-                log.info("Task completed")
+                taskCompleted(uploadedFileEntity)
             })
+    }
+
+    private fun taskCompleted(uploadedFileEntity: UploadedFileEntity) {
+        uploadedFileEntity.deleteTempFile()
+        log.info("Task completed")
     }
 }
