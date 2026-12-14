@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component
 class AiChatClientConfig {
     constructor()
 
-    @Bean("RagChatClient")
+    @Bean("ragChatClient")
     fun ragChatClient(
         chatClientBuilder: ChatClient.Builder,
         vectorStore: VectorStore
