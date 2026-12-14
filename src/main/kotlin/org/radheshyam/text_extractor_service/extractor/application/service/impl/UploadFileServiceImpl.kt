@@ -6,7 +6,6 @@ import org.radheshyam.text_extractor_service.infrastructure.document.TabulaTextE
 import org.radheshyam.text_extractor_service.infrastructure.document.TikkaTextExtractorService
 import org.radheshyam.text_extractor_service.vectordb.DocumentStoreService
 import org.slf4j.LoggerFactory
-import org.springframework.ai.transformer.splitter.TokenTextSplitter
 import org.springframework.http.MediaType
 import org.springframework.stereotype.Service
 import org.springframework.web.multipart.MultipartFile

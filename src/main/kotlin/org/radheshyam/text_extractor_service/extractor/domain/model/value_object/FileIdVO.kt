@@ -1,6 +1,6 @@
 package org.radheshyam.text_extractor_service.extractor.domain.model.value_object
 
-import java.util.UUID
+import java.util.*
 
 public class FileIdVO {
 	private val id: String;

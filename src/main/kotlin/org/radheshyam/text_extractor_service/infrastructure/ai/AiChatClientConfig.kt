@@ -1,7 +1,6 @@
 package org.radheshyam.text_extractor_service.infrastructure.ai
 
 import org.springframework.ai.chat.client.ChatClient
-import org.springframework.ai.chat.client.advisor.api.Advisor
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor
 import org.springframework.ai.chat.prompt.PromptTemplate
 import org.springframework.ai.session.SessionService

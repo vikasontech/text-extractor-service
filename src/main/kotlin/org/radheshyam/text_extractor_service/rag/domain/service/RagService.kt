@@ -5,8 +5,6 @@ import org.radheshyam.text_extractor_service.rag.domain.vo.SourceRef
 import org.springframework.ai.chat.client.ChatClient
 import org.springframework.ai.chat.client.advisor.api.MemoryAdvisor
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor
-import org.springframework.ai.chat.memory.ChatMemory
-import org.springframework.ai.chat.memory.MessageWindowChatMemory
 import org.springframework.ai.document.Document
 import org.springframework.stereotype.Component
 
