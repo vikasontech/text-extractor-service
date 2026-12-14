@@ -1,4 +1,9 @@
 spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/text-extractor
   application:
     name: text-extractor-service
   datasource:
@@ -37,3 +42,9 @@ logging:
     org:
       radheshyam: TRACE
 
+springdoc:
+  swagger-ui:
+    oauth:
+      client-id: text-extractor-api
+      use-pkce-with-authorization-code-grant: true
+    api-docs.path: /api-docs

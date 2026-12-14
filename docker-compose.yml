@@ -19,5 +19,23 @@ services:
       retries: 5
     shm_size: 256mb
 
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4   # pin to the current release
+    container_name: keycloak-rag
+    restart: unless-stopped
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://pgvector:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:-keycloak}
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "8180:8080"
+    depends_on:
+      pgvector:
+        condition: service_healthy
 volumes:
   pgvector_data:
