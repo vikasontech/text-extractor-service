@@ -13,6 +13,9 @@ spring:
         index-type: HNSW
         distance-type: COSINE_DISTANCE
     ollama:
+      chat:
+        options:
+          model: qwen3:1.7b
       embedding:
         options:
           model: nomic-embed-text
