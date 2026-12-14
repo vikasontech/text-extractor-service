@@ -1,4 +1,4 @@
-package org.radheshyam.text_extractor_service.application.service
+package org.radheshyam.text_extractor_service.extractor.application.service
 
 import org.springframework.web.multipart.MultipartFile
 

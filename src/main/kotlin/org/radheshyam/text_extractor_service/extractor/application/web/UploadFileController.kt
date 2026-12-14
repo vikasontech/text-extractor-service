@@ -1,9 +1,9 @@
-package org.radheshyam.text_extractor_service.application.web
+package org.radheshyam.text_extractor_service.extractor.application.web
 
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.Parameter
 import io.swagger.v3.oas.annotations.media.Content
-import org.radheshyam.text_extractor_service.application.service.UploadFileService
+import org.radheshyam.text_extractor_service.extractor.application.service.UploadFileService
 import org.slf4j.LoggerFactory
 import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity

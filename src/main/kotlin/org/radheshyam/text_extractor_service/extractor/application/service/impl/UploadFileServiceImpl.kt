@@ -1,7 +1,7 @@
-package org.radheshyam.text_extractor_service.application.service.impl
+package org.radheshyam.text_extractor_service.extractor.application.service.impl
 
-import org.radheshyam.text_extractor_service.application.service.UploadFileService
-import org.radheshyam.text_extractor_service.domain.model.entity.UploadedFileEntity
+import org.radheshyam.text_extractor_service.extractor.application.service.UploadFileService
+import org.radheshyam.text_extractor_service.extractor.domain.model.entity.UploadedFileEntity
 import org.radheshyam.text_extractor_service.infrastructure.document.TabulaTextExtractorService
 import org.radheshyam.text_extractor_service.infrastructure.document.TikkaTextExtractorService
 import org.radheshyam.text_extractor_service.vectordb.VectorStoreService

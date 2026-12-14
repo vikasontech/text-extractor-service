@@ -1,7 +1,7 @@
 package org.radheshyam.text_extractor_service.infrastructure.document.impl
 
 import org.apache.pdfbox.pdmodel.PDDocument
-import org.radheshyam.text_extractor_service.domain.model.entity.UploadedFileEntity
+import org.radheshyam.text_extractor_service.extractor.domain.model.entity.UploadedFileEntity
 import org.radheshyam.text_extractor_service.infrastructure.document.TabulaTextExtractorService
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Component

@@ -1,4 +1,4 @@
-package org.radheshyam.text_extractor_service.application.web
+package org.radheshyam.text_extractor_service.rag.application.web
 
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.Parameter

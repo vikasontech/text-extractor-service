@@ -1,9 +1,10 @@
-package org.radheshyam.text_extractor_service.application.web.exceptions.handler
+package org.radheshyam.text_extractor_service.extractor.application.web.exceptions.handler
 
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
+import org.springframework.web.multipart.MaxUploadSizeExceededException
 
 @RestControllerAdvice
 class GlobalExceptionHandler {
@@ -14,7 +15,7 @@ class GlobalExceptionHandler {
             .body(e.message)
     }
 
-    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException::class)
+    @ExceptionHandler(MaxUploadSizeExceededException::class)
     fun handleMaxSizeException(): ResponseEntity<String> {
         return ResponseEntity
             .status(HttpStatus.PAYLOAD_TOO_LARGE)
