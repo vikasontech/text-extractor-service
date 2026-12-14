@@ -5,7 +5,12 @@ spring:
     url: jdbc:postgresql://localhost:5432/vectordb
     username: postgres
     password: change-me
+
   ai:
+    session:
+      repository:
+        jdbc:
+          initialize-schema: always
     vectorstore:
       pgvector:
         initialize-schema: true

@@ -3,9 +3,13 @@ package org.radheshyam.text_extractor_service.rag.domain.service
 import org.radheshyam.text_extractor_service.rag.domain.vo.RagAnswer
 import org.radheshyam.text_extractor_service.rag.domain.vo.SourceRef
 import org.springframework.ai.chat.client.ChatClient
+import org.springframework.ai.chat.client.advisor.api.MemoryAdvisor
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor
+import org.springframework.ai.chat.memory.ChatMemory
+import org.springframework.ai.chat.memory.MessageWindowChatMemory
 import org.springframework.ai.document.Document
 import org.springframework.stereotype.Component
+
 
 interface RagService {
 
@@ -33,8 +37,11 @@ class DefaultRagService(
     }
 
     override fun askAi(query: String): RagAnswer {
+        val conversationId = "1234"
+
         val response = ragChatClient
             .prompt()
+            .advisors { a -> a.params(mutableMapOf<String, Any>(MemoryAdvisor.CONVERSATION_ID to conversationId)) }
             .user(query)
             .call()
             .chatClientResponse()
