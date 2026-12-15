@@ -12,22 +12,23 @@ class DocumentStoreServiceImpl(
     private val vectorStore: VectorStore,
 ) : DocumentStoreService {
 
-    override fun ingest(t1: String, originalFilename: String) {
+    override fun ingest(t1: String, originalFilename: String, prepareMetadata: MutableMap<String, Any>) {
         // 1. Split the full text into chunks
         val rawChunks: List<Document> = splitter.split(listOf(Document(t1)))
         val idGen = JdkSha256HexIdGenerator()
-
+        prepareMetadata["source"] =  originalFilename
         // 2. Rebuild each chunk with stable metadata + content-based ID
         val chunks: MutableList<Document> = IntStream.range(0, rawChunks.size)
             .mapToObj({ i ->
+                prepareMetadata["chunk"] =  i
                 Document.builder()
                     .idGenerator(idGen)
                     .text(rawChunks[i].text)
-                    .metadata(mutableMapOf<String, Any>("source" to originalFilename, "chunk" to i))
+                    .metadata(prepareMetadata)
                     .build()
             })
             .toList()
-        vectorStore.delete("source == '$originalFilename'");
+        vectorStore.delete("source == '$originalFilename' && owner == '${prepareMetadata["owner"]}'")
         vectorStore.add(chunks);
     }
 

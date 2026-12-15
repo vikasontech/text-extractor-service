@@ -1,5 +1,6 @@
 package org.radheshyam.text_extractor_service.rag.domain.service
 
+import org.radheshyam.text_extractor_service.infrastructure.security.CurrentUserProvider
 import org.radheshyam.text_extractor_service.rag.domain.vo.RagAnswer
 import org.radheshyam.text_extractor_service.rag.domain.vo.SourceRef
 import org.springframework.ai.chat.client.ChatClient
@@ -16,6 +17,7 @@ interface RagService {
 @Component
 class DefaultRagService(
     private val ragChatClient: ChatClient,
+    private val currentUserProvider: CurrentUserProvider
 ) : RagService {
 
     companion object {
@@ -36,10 +38,11 @@ class DefaultRagService(
 
     override fun askAi(query: String): RagAnswer {
         val conversationId = "1234"
-
+        val userId= currentUserProvider.get().id
         val response = ragChatClient
             .prompt()
             .advisors { a -> a.params(mutableMapOf<String, Any>(MemoryAdvisor.CONVERSATION_ID to conversationId)) }
+            .advisors{ a -> a.param(QuestionAnswerAdvisor.FILTER_EXPRESSION, "owner == '$userId'") }
             .user(query)
             .call()
             .chatClientResponse()

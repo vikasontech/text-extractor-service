@@ -23,7 +23,7 @@ class SecurityConfig {
             authorizeHttpRequests {
                 authorize("/swagger-ui/**", permitAll)
                 authorize("/v3/api-docs/**", permitAll)
-                authorize(HttpMethod.POST, "/api/documents/**", hasRole("uploader"))
+//                authorize(HttpMethod.POST, "/api/documents/**", hasRole("uploader"))
                 authorize("/api/**", hasAnyRole("user", "uploader"))
                 authorize(anyRequest, authenticated)
             }
