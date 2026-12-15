@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
+import java.util.UUID
 
 @RestController
 @RequestMapping("/api/v1/rag")
@@ -27,9 +28,13 @@ class RagController(
             description = "Search details query string",
             required = true,
             content = [Content(mediaType = MediaType.APPLICATION_JSON_VALUE)]
-        ) @RequestParam("query") query: String
+        )
+        @RequestParam("query") query: String,
+        @RequestParam("conversationId") cid: String?=null
     ): ResponseEntity<RagAnswer> {
-        val ragAnswer = ragService.askAi(query)
+//        val conversationId = getConversationId(cid)
+        val ragAnswer = ragService.askAi(query, cid)
         return ResponseEntity.ok(ragAnswer);
     }
+
 }

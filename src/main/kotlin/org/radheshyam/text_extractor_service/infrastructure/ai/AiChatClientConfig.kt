@@ -33,7 +33,8 @@ class AiChatClientConfig {
             Question: {query}
         """.trimIndent()
         )
-        val build: QuestionAnswerAdvisor = QuestionAnswerAdvisor.builder(vectorStore)
+
+        val qaAdvisor: QuestionAnswerAdvisor = QuestionAnswerAdvisor.builder(vectorStore)
             .searchRequest(
                 SearchRequest.builder()
                     .topK(5)
@@ -41,14 +42,14 @@ class AiChatClientConfig {
             )
             .promptTemplate(ragTemplate).build()
 
-        val build1= SessionAdvisors.builder(sessionService)
+        val advisors = SessionAdvisors.builder(sessionService)
             .compaction(TurnCountTrigger(20), WindowCompactionStrategy.builder().lastTurns(10).build())
             .build().toMutableList()
 
-        build1.add(build)
+        advisors.add(qaAdvisor)
 
         return chatClientBuilder
             .defaultSystem(ClassPathResource("static/prompts/rag-system.st"))
-            .defaultAdvisors(build1).build()
+            .defaultAdvisors(advisors).build()
     }
 }
