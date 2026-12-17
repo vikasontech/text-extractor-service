@@ -1,0 +1,1 @@
+ docker compose exec pgvector psql -U postgres -d vectordb
