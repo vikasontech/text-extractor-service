@@ -28,7 +28,7 @@ class UploadMdFileController(
 
     fun uploadMdFile(
         @Parameter(
-            description = "The PDF file to upload",
+            description = "The MD file to upload",
             required = true,
             content = [Content(mediaType = MediaType.MULTIPART_FORM_DATA_VALUE)]
         ) @RequestPart("file") file: MultipartFile

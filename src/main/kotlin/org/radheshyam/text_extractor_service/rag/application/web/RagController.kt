@@ -32,9 +32,7 @@ class RagController(
         @RequestParam("query") query: String,
         @RequestParam("conversationId") cid: String?=null
     ): ResponseEntity<RagAnswer> {
-//        val conversationId = getConversationId(cid)
         val ragAnswer = ragService.askAi(query, cid)
         return ResponseEntity.ok(ragAnswer);
     }
-
 }
