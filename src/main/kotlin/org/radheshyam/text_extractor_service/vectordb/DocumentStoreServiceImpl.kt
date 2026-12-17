@@ -33,7 +33,9 @@ class DocumentStoreServiceImpl(
     }
 
     companion object {
-        private val splitter = TokenTextSplitter.builder().build()   // default chunk size; tune as needed
+        private val splitter = TokenTextSplitter.builder()
+            .withChunkSize(400)          // named chunkSize(...) in some versions, Smaller chunks usually also give more precise search results.
+            .build()   // default chunk size; tune as needed
     }
 
 }

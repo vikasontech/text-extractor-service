@@ -8,16 +8,20 @@ import org.springframework.ai.chat.client.advisor.api.MemoryAdvisor
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor
 import org.springframework.ai.document.Document
 import org.springframework.ai.session.advisor.SessionAdvisors
+import org.springframework.ai.vectorstore.SearchRequest
+import org.springframework.ai.vectorstore.VectorStore
+import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder
 import org.springframework.stereotype.Component
 import java.util.UUID
 
 
 interface RagService {
-    fun askAi(query: String, cid: String?): RagAnswer
+    fun askAi(query: String, cid: String?, sources: String?): RagAnswer
 }
 @Component
 class DefaultRagService(
     private val ragChatClient: ChatClient,
+    private val vectorStore: VectorStore,
     private val currentUserProvider: CurrentUserProvider
 ) : RagService {
 
@@ -42,14 +46,17 @@ class DefaultRagService(
     say that you don't have information about that topic. """.trimIndent()
     }
 
-    override fun askAi(query: String, cid: String?): RagAnswer {
+    override fun askAi(query: String, cid: String?, sources: String?): RagAnswer {
         val conversationId = getConversationId(cid)
         val userId= currentUserProvider.get().id
+        val sourcesSet: List<String> = sources?.split(",")?:emptyList()
+        val build = buildQuestionAnswerAdvisor(userId, sourcesSet)
         val response = ragChatClient
             .prompt()
             .advisors{ SessionAdvisors.session(conversationId)}
             .advisors { a -> a.params(mutableMapOf<String, Any>(MemoryAdvisor.CONVERSATION_ID to conversationId)) }
-            .advisors{ a -> a.param(QuestionAnswerAdvisor.FILTER_EXPRESSION, "owner == '$userId'") }
+            .advisors (build)
+//            .advisors{ a -> a.param(QuestionAnswerAdvisor.FILTER_EXPRESSION, "owner == '$userId'") }
             .user(query)
             .call()
             .chatClientResponse()
@@ -70,6 +77,25 @@ class DefaultRagService(
         )
 
     }
+
+    private fun buildQuestionAnswerAdvisor(userId: String, sources: List<String>?): QuestionAnswerAdvisor {
+        val b = FilterExpressionBuilder()
+        var op = b.eq("owner", userId)
+        if (!sources.isNullOrEmpty()) {
+            op = b.and(op, b.`in`("source", *sources.toTypedArray()))
+        }
+        return QuestionAnswerAdvisor.builder(vectorStore)
+            .searchRequest(
+                SearchRequest.builder()
+                    .topK(5)
+                    .similarityThreshold(0.5)
+                    .filterExpression(op.build())
+                    .build()
+            )
+//            .promptTemplate(ragTemplate)
+            .build()
+    }
+
     private fun getConversationId(cid: String?): String {
         if (cid == null) {
             return UUID.randomUUID().toString()
