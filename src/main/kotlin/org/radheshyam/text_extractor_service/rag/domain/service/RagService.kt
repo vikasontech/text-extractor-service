@@ -7,6 +7,8 @@ import org.springframework.ai.chat.client.ChatClient
 import org.springframework.ai.chat.client.advisor.api.MemoryAdvisor
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor
 import org.springframework.ai.document.Document
+import org.springframework.ai.session.SessionRepository
+import org.springframework.ai.session.SessionService
 import org.springframework.ai.session.advisor.SessionAdvisors
 import org.springframework.stereotype.Component
 import java.util.UUID
@@ -18,6 +20,8 @@ interface RagService {
 @Component
 class DefaultRagService(
     private val ragChatClient: ChatClient,
+    private val sessionService: SessionService,
+    private val semanticCache: SemanticCache,
     private val currentUserProvider: CurrentUserProvider
 ) : RagService {
 
@@ -44,7 +48,15 @@ class DefaultRagService(
 
     override fun askAi(query: String, cid: String?): RagAnswer {
         val conversationId = getConversationId(cid)
+        val firstRun = sessionService.getActiveMessages(conversationId).isEmpty()
         val userId= currentUserProvider.get().id
+        if (firstRun) {
+            semanticCache.lookup(query, userId)?.let { cached ->
+                // keep the conversation consistent: record this Q&A in the session too
+                // (check appendMessage's exact signature in your version)
+                return cached.copy(cached = true)
+            }
+        }
         val response = ragChatClient
             .prompt()
             .advisors{ SessionAdvisors.session(conversationId)}
@@ -58,7 +70,8 @@ class DefaultRagService(
         val docs = response.context()[QuestionAnswerAdvisor.RETRIEVED_DOCUMENTS]
                 as? List<Document> ?: emptyList()
 
-        return RagAnswer(
+
+        val answer =  RagAnswer(
             answer = response.chatResponse()?.result?.output?.text,
             sources = docs.map {
                 SourceRef(
@@ -68,7 +81,9 @@ class DefaultRagService(
             },
             conversationId = conversationId,
         )
+        if (firstRun) semanticCache.put(query, userId, answer)
 
+        return answer
     }
     private fun getConversationId(cid: String?): String {
         if (cid == null) {

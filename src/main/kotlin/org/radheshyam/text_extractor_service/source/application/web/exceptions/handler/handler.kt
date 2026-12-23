@@ -1,4 +1,4 @@
-package org.radheshyam.text_extractor_service.extractor.application.web.exceptions.handler
+package org.radheshyam.text_extractor_service.source.application.web.exceptions.handler
 
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity

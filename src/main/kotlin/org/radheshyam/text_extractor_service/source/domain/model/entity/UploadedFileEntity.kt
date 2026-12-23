@@ -1,6 +1,6 @@
-package org.radheshyam.text_extractor_service.extractor.domain.model.entity
+package org.radheshyam.text_extractor_service.source.domain.model.entity
 
-import org.radheshyam.text_extractor_service.extractor.domain.model.value_object.FileIdVO
+import org.radheshyam.text_extractor_service.source.domain.model.value_object.FileIdVO
 import org.slf4j.LoggerFactory
 import org.springframework.http.MediaType
 import org.springframework.web.multipart.MultipartFile

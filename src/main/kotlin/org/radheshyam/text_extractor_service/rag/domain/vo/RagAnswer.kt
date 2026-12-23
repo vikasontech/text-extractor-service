@@ -4,4 +4,5 @@ data class RagAnswer(
     val answer: String?,
     val sources: List<SourceRef>,
     val conversationId: String,
+    val cached: Boolean?=false
 )

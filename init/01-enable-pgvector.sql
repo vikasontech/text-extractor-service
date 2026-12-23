@@ -10,3 +10,6 @@ CREATE TABLE IF NOT EXISTS vector_store (
 );
 
 CREATE INDEX ON vector_store USING HNSW (embedding vector_cosine_ops);
+
+CREATE INDEX IF NOT EXISTS vector_store_owner_source_idx
+    ON vector_store ((metadata->>'owner'), (metadata->>'source'));

@@ -1,9 +1,9 @@
-package org.radheshyam.text_extractor_service.extractor.application.web
+package org.radheshyam.text_extractor_service.source.application.web
 
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.Parameter
 import io.swagger.v3.oas.annotations.media.Content
-import org.radheshyam.text_extractor_service.extractor.application.service.UploadFileService
+import org.radheshyam.text_extractor_service.source.application.service.UploadFileService
 import org.slf4j.LoggerFactory
 import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity
@@ -14,34 +14,33 @@ import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.multipart.MultipartFile
 
 @RestController
-@RequestMapping("/api/v1")
-class UploadFileController(
+@RequestMapping("/api/v1/extractor/md")
+class UploadMdFileController(
     private val uploadFileService: UploadFileService
 ) {
 
     @Operation(
-        summary = "Upload a PDF file",
+        summary = "Upload a MD file",
         description = "This endpoint accepts only PDF files. Maximum size is 10MB."
     )    @PostMapping(
-        "/upload-pdf",
         consumes = [MediaType.MULTIPART_FORM_DATA_VALUE] // Crucial for Swagger file picker
     )
 
-    fun uploadPdf(
+    fun uploadMdFile(
         @Parameter(
-            description = "The PDF file to upload",
+            description = "The MD file to upload",
             required = true,
-            content = [Content(mediaType = MediaType.APPLICATION_PDF_VALUE)]
+            content = [Content(mediaType = MediaType.MULTIPART_FORM_DATA_VALUE)]
         ) @RequestPart("file") file: MultipartFile
     ): ResponseEntity<String> {
 
-         uploadFileService.extractTextsFromPdf(file)
+         uploadFileService.extractTextsFromMdFile(file)
 
         return ResponseEntity.ok("Successfully uploaded");
     }
 
     companion object {
-        private val log = LoggerFactory.getLogger(UploadFileController::class.java)
+        private val log = LoggerFactory.getLogger(UploadMdFileController::class.java)
     }
 }
 

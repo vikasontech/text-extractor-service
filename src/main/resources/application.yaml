@@ -1,4 +1,11 @@
+server:
+  tomcat:
+    max-swallow-size: 60MB
 spring:
+  servlet:
+    multipart:
+      max-file-size: 50MB       # largest single file
+      max-request-size: 60MB    # whole request (all files + form fields)
   security:
     oauth2:
       resourceserver:

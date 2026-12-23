@@ -17,6 +17,7 @@ class DocumentStoreServiceImpl(
         val rawChunks: List<Document> = splitter.split(listOf(Document(t1)))
         val idGen = JdkSha256HexIdGenerator()
         prepareMetadata["source"] =  originalFilename
+        prepareMetadata["ingestedAt"] = System.currentTimeMillis()
         // 2. Rebuild each chunk with stable metadata + content-based ID
         val chunks: MutableList<Document> = IntStream.range(0, rawChunks.size)
             .mapToObj({ i ->

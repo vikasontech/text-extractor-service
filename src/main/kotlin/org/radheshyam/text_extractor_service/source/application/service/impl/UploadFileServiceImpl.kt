@@ -1,8 +1,8 @@
-package org.radheshyam.text_extractor_service.extractor.application.service.impl
+package org.radheshyam.text_extractor_service.source.application.service.impl
 
-import org.radheshyam.text_extractor_service.extractor.application.service.UploadFileService
-import org.radheshyam.text_extractor_service.extractor.application.service.UploadFileService.Companion.prepareMetadata
-import org.radheshyam.text_extractor_service.extractor.domain.model.entity.UploadedFileEntity
+import org.radheshyam.text_extractor_service.source.application.service.UploadFileService
+import org.radheshyam.text_extractor_service.source.application.service.UploadFileService.Companion.prepareMetadata
+import org.radheshyam.text_extractor_service.source.domain.model.entity.UploadedFileEntity
 import org.radheshyam.text_extractor_service.infrastructure.document.TabulaTextExtractorService
 import org.radheshyam.text_extractor_service.infrastructure.document.TikkaTextExtractorService
 import org.radheshyam.text_extractor_service.infrastructure.security.CurrentUserProvider

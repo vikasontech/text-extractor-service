@@ -1,4 +1,4 @@
-package org.radheshyam.text_extractor_service.extractor.application.service
+package org.radheshyam.text_extractor_service.source.application.service
 
 import org.radheshyam.text_extractor_service.infrastructure.security.CurrentUserProvider
 import org.springframework.web.multipart.MultipartFile
