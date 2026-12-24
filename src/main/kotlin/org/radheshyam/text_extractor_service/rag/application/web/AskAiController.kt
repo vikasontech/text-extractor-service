@@ -31,9 +31,10 @@ class AskAiController(
             content = [Content(mediaType = MediaType.APPLICATION_JSON_VALUE)]
         )
         @RequestParam("query") query: String,
+        @RequestParam("source") source: String?=null,
         @RequestParam("conversationId") cid: String?=null
     ): ResponseEntity<RagAnswer> {
-        val ragAnswer = ragService.askAi(query, cid)
+        val ragAnswer = ragService.askAi(query, cid, source)
         return ResponseEntity.ok(ragAnswer);
     }
 }

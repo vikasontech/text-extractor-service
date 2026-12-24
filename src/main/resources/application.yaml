@@ -33,6 +33,7 @@ spring:
       chat:
         options:
           model: qwen3:1.7b
+          num-ctx: 8192
       embedding:
         options:
           model: nomic-embed-text
@@ -55,14 +56,3 @@ springdoc:
       client-id: text-extractor-api
       use-pkce-with-authorization-code-grant: true
     api-docs.path: /api-docs
-
-chat-export:
-  zone: Asia/Bangkok
-  selectors:
-    message: "[data-message-id]"
-    sender: "[data-member-id]"           # attribute holds e.g. users/1045...
-    sender-id-attr: "data-member-id"
-    sender-name-attr: "data-name"
-    timestamp: "[data-absolute-timestamp]"
-    timestamp-attr: "data-absolute-timestamp"   # epoch millis
-    text: "[jsname='bgckF']"

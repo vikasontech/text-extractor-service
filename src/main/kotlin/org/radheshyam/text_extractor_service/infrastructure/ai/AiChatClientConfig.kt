@@ -9,20 +9,21 @@ import org.springframework.ai.session.compaction.TurnCountTrigger
 import org.springframework.ai.session.compaction.WindowCompactionStrategy
 import org.springframework.ai.vectorstore.SearchRequest
 import org.springframework.ai.vectorstore.VectorStore
+import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder
 import org.springframework.context.annotation.Bean
 import org.springframework.core.io.ClassPathResource
 import org.springframework.stereotype.Component
 
-@Component
+
+//@Component
 class AiChatClientConfig {
-    constructor()
 
     @Bean("ragChatClient")
     fun ragChatClient(
         chatClientBuilder: ChatClient.Builder,
-        vectorStore: VectorStore,
+//        vectorStore: VectorStore,
         sessionService: SessionService,
-    ): ChatClient {
+    ): ChatClient.Builder {
         val ragTemplate = PromptTemplate(
             """
             Context passages:
@@ -34,22 +35,23 @@ class AiChatClientConfig {
         """.trimIndent()
         )
 
-        val qaAdvisor: QuestionAnswerAdvisor = QuestionAnswerAdvisor.builder(vectorStore)
-            .searchRequest(
-                SearchRequest.builder()
-                    .topK(5)
-                    .similarityThreshold(0.5).build()
-            )
-            .promptTemplate(ragTemplate).build()
+
+//        val qaAdvisor: QuestionAnswerAdvisor = QuestionAnswerAdvisor.builder(vectorStore)
+//            .searchRequest(
+//                SearchRequest.builder()
+//                    .topK(5)
+//                    .similarityThreshold(0.5).build()
+//            )
+//            .promptTemplate(ragTemplate).build()
 
         val advisors = SessionAdvisors.builder(sessionService)
             .compaction(TurnCountTrigger(20), WindowCompactionStrategy.builder().lastTurns(10).build())
             .build().toMutableList()
 
-        advisors.add(qaAdvisor)
+//        advisors.add(qaAdvisor)
 
         return chatClientBuilder
             .defaultSystem(ClassPathResource("static/prompts/rag-system.st"))
-            .defaultAdvisors(advisors).build()
+            .defaultAdvisors(advisors)
     }
 }
