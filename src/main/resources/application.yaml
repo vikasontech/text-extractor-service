@@ -49,7 +49,7 @@ logging:
   level:
     org:
       radheshyam: TRACE
-
+    org.springframework.ai.chat.client.advisor: DEBUG
 springdoc:
   swagger-ui:
     oauth:
