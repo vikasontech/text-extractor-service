@@ -37,7 +37,7 @@ class DefaultRagService(
         val conversationId = getConversationId(cid)
         val firstRun = sessionService.getActiveMessages(conversationId).isEmpty()
         val userId= currentUserProvider.get().id
-        if (firstRun) {
+        if (!firstRun) {
             semanticCache.lookup(query, userId)?.let { cached ->
                 // keep the conversation consistent: record this Q&A in the session too
                 // (check appendMessage's exact signature in your version)
@@ -45,7 +45,6 @@ class DefaultRagService(
             }
         }
         val b = FilterExpressionBuilder()
-//        val source: String? = "merchant-domain-context.md"
         var op = b.eq("owner", userId)
         if (source != null) {
             op = b.and(op, b.eq("source", source))
@@ -75,7 +74,7 @@ class DefaultRagService(
             },
             conversationId = conversationId,
         )
-        if (firstRun) semanticCache.put(query, userId, answer)
+        semanticCache.put(query, userId, answer)
 
         return answer
     }
