@@ -1,5 +1,6 @@
 package org.radheshyam.text_extractor_service.source.web
 
+import io.swagger.v3.oas.annotations.tags.Tag
 import org.radheshyam.text_extractor_service.infrastructure.security.CurrentUserProvider
 import org.radheshyam.text_extractor_service.rag.domain.service.SemanticCache
 import org.springframework.ai.vectorstore.VectorStore
@@ -12,7 +13,8 @@ import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 
 @RestController
-@RequestMapping("/api/v1/source")
+@RequestMapping("/api/v1/documents")
+@Tag(name = "Documents")
 class DocumentController(
     private val vectorStore: VectorStore,
     private val jdbcTemplate: JdbcTemplate,

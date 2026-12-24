@@ -1,5 +1,6 @@
 package org.radheshyam.text_extractor_service.rag.application.web
 
+import io.swagger.v3.oas.annotations.tags.Tag
 import org.radheshyam.text_extractor_service.infrastructure.security.CurrentUserProvider
 import org.springframework.http.HttpStatus
 import org.springframework.web.bind.annotation.*
@@ -121,13 +122,14 @@ class SourceRepository(private val jdbc: JdbcTemplate) {
 }
 
 @RestController
-@RequestMapping("/api/documents")
+@RequestMapping("/api/v1/documents")
+@Tag(name = "Documents")
 class DocumentQueryController(
     private val sources: SourceRepository,
     private val currentUser: CurrentUserProvider
 ) {
     /** Users see their own sources; admins see everyone's, optionally filtered by owner. */
-    @GetMapping
+    @GetMapping("/query")
     fun list(
         @RequestParam(defaultValue = "0") page: Int,
         @RequestParam(defaultValue = "20") size: Int,

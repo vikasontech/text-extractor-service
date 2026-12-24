@@ -3,6 +3,7 @@ package org.radheshyam.text_extractor_service.rag.application.web
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.Parameter
 import io.swagger.v3.oas.annotations.media.Content
+import io.swagger.v3.oas.annotations.tags.Tag
 import org.radheshyam.text_extractor_service.rag.domain.service.RagService
 import org.radheshyam.text_extractor_service.rag.domain.vo.RagAnswer
 import org.springframework.http.MediaType
@@ -14,7 +15,8 @@ import org.springframework.web.bind.annotation.RestController
 import java.util.UUID
 
 @RestController
-@RequestMapping("/api/v1/rag")
+@RequestMapping("/api/v1/ask")
+@Tag(name = "Ask AI")
 class RagController(
     private val ragService: RagService,
 ) {
