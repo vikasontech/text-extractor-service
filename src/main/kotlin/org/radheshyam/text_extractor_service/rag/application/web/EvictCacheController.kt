@@ -10,6 +10,7 @@ import org.radheshyam.text_extractor_service.rag.domain.service.SemanticCache
 import org.radheshyam.text_extractor_service.rag.domain.vo.RagAnswer
 import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity
+import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
@@ -26,7 +27,7 @@ class EvictCacheController(
         summary = "",
         description = ""
     )
-    @GetMapping()
+    @DeleteMapping()
     fun evictCache(
 //        @Parameter(
 //            description = "Search details query string",
