@@ -9,6 +9,7 @@ import org.radheshyam.text_extractor_service.infrastructure.security.CurrentUser
 import org.radheshyam.text_extractor_service.vectordb.DocumentStoreService
 import org.slf4j.LoggerFactory
 import org.springframework.http.MediaType
+import org.springframework.stereotype.Component
 import org.springframework.stereotype.Service
 import org.springframework.web.multipart.MultipartFile
 import reactor.core.publisher.Mono

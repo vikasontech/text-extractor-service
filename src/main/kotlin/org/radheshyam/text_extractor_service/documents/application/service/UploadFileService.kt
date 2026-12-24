@@ -12,6 +12,10 @@ interface UploadFileService {
             val user = currentUserProvider.get()
             return mutableMapOf<String, Any>("owner" to user.id.replace("-",""), "roles" to user.roles)
         }
+        fun prepareMetadataForBooks(currentUserProvider: CurrentUserProvider): MutableMap<String, Any> {
+            val user = currentUserProvider.get()
+            return mutableMapOf<String, Any>("owner" to user.id.replace("-",""), "roles" to "public")
+        }
     }
 
 }
