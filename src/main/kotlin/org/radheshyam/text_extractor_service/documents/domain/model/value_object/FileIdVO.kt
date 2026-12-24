@@ -1,4 +1,4 @@
-package org.radheshyam.text_extractor_service.source.domain.model.value_object
+package org.radheshyam.text_extractor_service.documents.domain.model.value_object
 
 import java.util.*
 

@@ -1,4 +1,4 @@
-package org.radheshyam.text_extractor_service.rag.application.web
+package org.radheshyam.text_extractor_service.documents.application.web
 
 import io.swagger.v3.oas.annotations.tags.Tag
 import org.radheshyam.text_extractor_service.infrastructure.security.CurrentUserProvider

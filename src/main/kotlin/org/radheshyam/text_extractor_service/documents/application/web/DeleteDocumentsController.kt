@@ -1,4 +1,4 @@
-package org.radheshyam.text_extractor_service.source.web
+package org.radheshyam.text_extractor_service.documents.application.web
 
 import io.swagger.v3.oas.annotations.tags.Tag
 import org.radheshyam.text_extractor_service.infrastructure.security.CurrentUserProvider
@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController
 @RestController
 @RequestMapping("/api/v1/documents")
 @Tag(name = "Documents")
-class DocumentController(
+class DeleteDocumentsController(
     private val vectorStore: VectorStore,
     private val jdbcTemplate: JdbcTemplate,
     private val semanticCache: SemanticCache,
